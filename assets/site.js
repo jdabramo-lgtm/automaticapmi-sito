@@ -60,7 +60,7 @@
       btn.disabled = true; btn.textContent = 'Invio in corso…';
       fetch(action, { method: 'POST', body: new FormData(form), headers: { 'Accept': 'application/json' } })
         .then(function (r) {
-          if (r.ok) { window.location.href = '/grazie/'; }
+          if (r.ok) { window.location.href = new URL('grazie/', document.querySelector('.brand').href).href; }
           else { throw new Error('http'); }
         })
         .catch(function () {
