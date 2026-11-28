@@ -6,7 +6,7 @@
 $ErrorActionPreference = 'Stop'
 $root = Split-Path -Parent $PSScriptRoot
 $src  = Join-Path $root 'src'
-$base = 'https://automaticapmi.it'
+$base = 'https://automaticapmi.com'
 $utf8 = New-Object System.Text.UTF8Encoding($false)
 
 $header = @'
@@ -72,7 +72,7 @@ $template = @'
 <meta property="og:title" content="{{TITLE}}">
 <meta property="og:description" content="{{DESC}}">
 <meta property="og:url" content="{{URL}}">
-<meta property="og:image" content="https://automaticapmi.it/assets/og.png">
+<meta property="og:image" content="https://automaticapmi.com/assets/og.png">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#0f2742">
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
