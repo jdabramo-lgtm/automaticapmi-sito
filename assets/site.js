@@ -1,0 +1,76 @@
+/* Demo a passi + modulo. Senza JavaScript le demo mostrano direttamente il risultato finale. */
+(function () {
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  document.querySelectorAll('.demo').forEach(function (demo) {
+    var total = parseInt(demo.getAttribute('data-steps') || '4', 10);
+    var step = 1, timer = null, playing = false, started = false;
+    demo.classList.add('js');
+    demo.setAttribute('data-step', '1');
+
+    var btnPlay = demo.querySelector('[data-act="play"]');
+    function set(n) {
+      step = Math.max(1, Math.min(total, n));
+      demo.setAttribute('data-step', String(step));
+    }
+    function stop() {
+      playing = false; clearInterval(timer);
+      if (btnPlay) btnPlay.textContent = 'Riproduci';
+    }
+    function play() {
+      if (playing) return;
+      playing = true;
+      if (btnPlay) btnPlay.textContent = 'Pausa';
+      if (step >= total) set(1);
+      timer = setInterval(function () {
+        if (step >= total) { stop(); return; }
+        set(step + 1);
+      }, 3600);
+    }
+    demo.addEventListener('click', function (e) {
+      var b = e.target.closest('[data-act]');
+      if (!b) return;
+      var a = b.getAttribute('data-act');
+      if (a === 'next') { stop(); set(step + 1); }
+      if (a === 'prev') { stop(); set(step - 1); }
+      if (a === 'play') { playing ? stop() : play(); }
+    });
+
+    if (reduce || !('IntersectionObserver' in window)) { stop(); return; }
+    new IntersectionObserver(function (entries, obs) {
+      entries.forEach(function (en) {
+        if (en.isIntersecting && !started) { started = true; play(); obs.disconnect(); }
+      });
+    }, { threshold: 0.5 }).observe(demo);
+  });
+
+  /* Modulo pilota: invio con fetch verso Formspree, poi pagina di ringraziamento */
+  var form = document.getElementById('pilot-form');
+  if (form) {
+    form.addEventListener('submit', function (e) {
+      var action = form.getAttribute('action') || '';
+      if (action.indexOf('[') !== -1) { // segnaposto non ancora sostituito
+        e.preventDefault();
+        showMsg('Il modulo non è ancora collegato: manca l\'indirizzo Formspree. Ci scriva per email.');
+        return;
+      }
+      if (!window.fetch) return; // invio classico
+      e.preventDefault();
+      var btn = form.querySelector('button[type=submit]');
+      btn.disabled = true; btn.textContent = 'Invio in corso…';
+      fetch(action, { method: 'POST', body: new FormData(form), headers: { 'Accept': 'application/json' } })
+        .then(function (r) {
+          if (r.ok) { window.location.href = '/grazie/'; }
+          else { throw new Error('http'); }
+        })
+        .catch(function () {
+          btn.disabled = false; btn.textContent = 'Invia la candidatura';
+          showMsg('Non siamo riusciti a inviare il modulo. Riprovi tra poco o ci scriva per email.');
+        });
+    });
+    function showMsg(t) {
+      var m = document.getElementById('form-msg');
+      m.textContent = t; m.className = 'form-msg err';
+    }
+  }
+})();
