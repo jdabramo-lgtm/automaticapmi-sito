@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://automaticapmi.it/sitemap.xml
