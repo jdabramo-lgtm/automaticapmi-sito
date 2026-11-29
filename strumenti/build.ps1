@@ -16,9 +16,7 @@ $header = @'
     <a class="brand" href="/">Automatica <span>PMI</span></a>
     <nav class="nav" aria-label="Principale">
       <a href="/#cosa-facciamo">Cosa facciamo</a>
-      <a href="/#come-funziona">Come funziona</a>
       <a href="/chi-siamo/">Chi siamo</a>
-      <a href="/#domande">Domande</a>
       <a class="btn" href="/azienda-pilota/">Diventa azienda pilota</a>
     </nav>
   </div>
@@ -31,28 +29,18 @@ $footer = @'
     <div class="cols">
       <div>
         <h2>Automatica PMI</h2>
-        <p>Automazione del lavoro ripetitivo per le PMI italiane, senza cambiare il gestionale. Lavoriamo da Madrid, in videochiamata.</p>
-        <p><span class="placeholder">[RAGIONE SOCIALE o NOMI DEI TITOLARI]</span><br>P. IVA <span class="placeholder">[PARTITA IVA]</span></p>
+        <p><span class="placeholder">[RAGIONE SOCIALE o NOMI]</span><br>P. IVA <span class="placeholder">[PARTITA IVA]</span></p>
       </div>
       <div>
         <h2>Contatti</h2>
-        <ul>
-          <li>Email: <span class="placeholder">[EMAIL]</span></li>
-          <li>Telefono: <span class="placeholder">[TELEFONO ITALIANO]</span></li>
-          <li><a href="/azienda-pilota/">Modulo di candidatura</a></li>
-        </ul>
+        <p><span class="placeholder">[EMAIL]</span><br><span class="placeholder">[TELEFONO ITALIANO]</span></p>
       </div>
       <div>
         <h2>Pagine</h2>
-        <ul>
-          <li><a href="/chi-siamo/">Chi siamo</a></li>
-          <li><a href="/casi-uso/ordini/">Ordini dal gestionale</a></li>
-          <li><a href="/privacy/">Privacy</a></li>
-          <li><a href="/cookie/">Cookie</a></li>
-        </ul>
+        <p><a href="/chi-siamo/">Chi siamo</a> &middot; <a href="/privacy/">Privacy</a> &middot; <a href="/cookie/">Cookie</a></p>
       </div>
     </div>
-    <div class="legal">&copy; 2026 Automatica PMI. I nomi di aziende, persone e articoli mostrati nelle demo sono di fantasia.</div>
+    <div class="legal">&copy; 2026 Automatica PMI. Nomi e dati nelle demo sono di fantasia.</div>
   </div>
 </footer>
 '@
@@ -101,6 +89,17 @@ Get-ChildItem $src -Filter *.html | ForEach-Object {
   else { $rel = ($name -replace '__','/') + '/'; $out = ($name -replace '__','/') + '/index.html' }
   $url = if ($null -ne $rel) { "$base/$rel" } else { "$base/" }
   $html = $template.Replace('{{TITLE}}',$title).Replace('{{DESC}}',$desc).Replace('{{URL}}',$url).Replace('{{HEADER}}',$header).Replace('{{FOOTER}}',$footer).Replace('{{BODY}}',$body)
+  # Link relativi: il sito funziona sia sul dominio sia su github.io/nome-repo/
+  if ($null -ne $rel) {
+    $depth = ($rel -split '/' | Where-Object { $_ -ne '' }).Count
+    $R = '../' * $depth
+    $html = [regex]::Replace($html, '(href|src|action)="/(?!/)([^"]*)"', [System.Text.RegularExpressions.MatchEvaluator]{
+      param($m)
+      $p = $m.Groups[2].Value
+      if ($p -eq '') { $t = if ($R -eq '') { './' } else { $R } } else { $t = $R + $p }
+      return $m.Groups[1].Value + '="' + $t + '"'
+    })
+  }
   $dest = Join-Path $root $out
   New-Item -ItemType Directory -Force (Split-Path $dest) | Out-Null
   [IO.File]::WriteAllText($dest, $html, $utf8)
