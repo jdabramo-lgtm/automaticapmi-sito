@@ -9,23 +9,29 @@
     demo.setAttribute('data-step', '1');
 
     var btnPlay = demo.querySelector('[data-act="play"]');
-    function set(n) {
-      step = Math.max(1, Math.min(total, n));
+    var btnPrev = demo.querySelector('[data-act="prev"]');
+    var btnNext = demo.querySelector('[data-act="next"]');
+    var counter = demo.querySelector('[data-count]');
+    var note = demo.querySelector('.demo-note');
+
+    function render() {
       demo.setAttribute('data-step', String(step));
+      if (counter) counter.textContent = 'Passo ' + step + ' di ' + total;
+      if (btnPrev) btnPrev.disabled = step <= 1;
+      if (btnNext) btnNext.disabled = step >= total;
+      if (btnPlay) btnPlay.textContent = playing ? 'Pausa' : (step >= total ? 'Rivedi' : 'Riproduci');
+      if (note) note.setAttribute('aria-live', playing ? 'off' : 'polite');
     }
-    function stop() {
-      playing = false; clearInterval(timer);
-      if (btnPlay) btnPlay.textContent = 'Riproduci';
-    }
+    function set(n) { step = Math.max(1, Math.min(total, n)); render(); }
+    function stop() { playing = false; clearInterval(timer); render(); }
     function play() {
       if (playing) return;
-      playing = true;
-      if (btnPlay) btnPlay.textContent = 'Pausa';
-      if (step >= total) set(1);
+      if (step >= total) step = 1;
+      playing = true; render();
       timer = setInterval(function () {
         if (step >= total) { stop(); return; }
         set(step + 1);
-      }, 3600);
+      }, 5500);
     }
     demo.addEventListener('click', function (e) {
       var b = e.target.closest('[data-act]');
@@ -35,13 +41,18 @@
       if (a === 'prev') { stop(); set(step - 1); }
       if (a === 'play') { playing ? stop() : play(); }
     });
+    // se la persona tocca o usa la tastiera nella demo, smette di andare da sola
+    ['pointerdown', 'touchstart', 'focusin'].forEach(function (ev) {
+      demo.addEventListener(ev, function (e) { if (playing && !e.target.closest('[data-act="play"]')) stop(); }, { passive: true });
+    });
 
+    render();
     if (reduce || !('IntersectionObserver' in window)) { stop(); return; }
     new IntersectionObserver(function (entries, obs) {
       entries.forEach(function (en) {
         if (en.isIntersecting && !started) { started = true; play(); obs.disconnect(); }
       });
-    }, { threshold: 0.5 }).observe(demo);
+    }, { threshold: 0.75 }).observe(demo);
   });
 
   /* Modulo pilota: invio con fetch verso Formspree, poi pagina di ringraziamento */
@@ -51,7 +62,7 @@
       var action = form.getAttribute('action') || '';
       if (action.indexOf('[') !== -1) { // segnaposto non ancora sostituito
         e.preventDefault();
-        showMsg('Il modulo non è ancora collegato: manca l\'indirizzo Formspree. Ci scriva per email.');
+        showMsg('Il modulo non è ancora collegato: manca l\'indirizzo Formspree. Scrivici per email.');
         return;
       }
       if (!window.fetch) return; // invio classico
@@ -65,7 +76,7 @@
         })
         .catch(function () {
           btn.disabled = false; btn.textContent = 'Invia la candidatura';
-          showMsg('Non siamo riusciti a inviare il modulo. Riprovi tra poco o ci scriva per email.');
+          showMsg('Non siamo riusciti a inviare il modulo. Riprova tra poco o scrivici per email.');
         });
     });
     function showMsg(t) {
