@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Aggiornamento dei listini dei fornitori – Automatica PMI</title>
-<meta name="description" content="Listini Excel e PDF letti, confrontati con quelli precedenti e importati con le differenze evidenziate. Esempio illustrativo.">
+<meta name="description" content="Listini Excel e PDF letti e confrontati con quelli precedenti: ti mostriamo solo cosa è cambiato. Esempio illustrativo.">
 <link rel="canonical" href="https://automaticapmi.com/casi-uso/listini/">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="it_IT">
 <meta property="og:site_name" content="Automatica PMI">
 <meta property="og:title" content="Aggiornamento dei listini dei fornitori – Automatica PMI">
-<meta property="og:description" content="Listini Excel e PDF letti, confrontati con quelli precedenti e importati con le differenze evidenziate. Esempio illustrativo.">
+<meta property="og:description" content="Listini Excel e PDF letti e confrontati con quelli precedenti: ti mostriamo solo cosa è cambiato. Esempio illustrativo.">
 <meta property="og:url" content="https://automaticapmi.com/casi-uso/listini/">
 <meta property="og:image" content="https://automaticapmi.com/assets/og.png">
 <meta name="twitter:card" content="summary_large_image">
@@ -25,9 +25,7 @@
     <a class="brand" href="../../">Automatica <span>PMI</span></a>
     <nav class="nav" aria-label="Principale">
       <a href="../../#cosa-facciamo">Cosa facciamo</a>
-      <a href="../../#come-funziona">Come funziona</a>
       <a href="../../chi-siamo/">Chi siamo</a>
-      <a href="../../#domande">Domande</a>
       <a class="btn" href="../../azienda-pilota/">Diventa azienda pilota</a>
     </nav>
   </div>
@@ -35,77 +33,64 @@
 <main id="main">
 <section>
   <div class="wrap">
-    <p class="eyebrow">Caso d'uso</p>
     <h1>Listini dei fornitori</h1>
-    <p class="lead narrow">Excel e PDF in formati sempre diversi, prezzi aggiornati a mano. Noi leggiamo il listino, lo confrontiamo con il precedente e evidenziamo le differenze prima dell'importazione.</p>
+    <p class="lead narrow">Il listino arriva in Excel o PDF, con sconti, prezzi ogni 100 pezzi e codici che cambiano. Noi lo leggiamo e ti mostriamo cosa è cambiato. I dubbi li segnaliamo, non li decidiamo noi.</p>
 
-    <div class="demo" data-steps="3" style="margin-top:28px" aria-label="Esempio illustrativo: aggiornamento listino">
-      <div class="demo-head"><strong>Aggiornamento di un listino fornitore</strong><span class="badge-ill">Esempio illustrativo · dati di fantasia</span></div>
+    <div class="demo" data-steps="3" style="margin-top:24px" aria-label="Esempio illustrativo: aggiornamento listino">
+      <div class="demo-head"><strong>Un listino fornitore, in 3 passi</strong><span class="badge-ill">Esempio illustrativo</span></div>
       <div class="demo-body">
         <div class="demo-col">
-          <div class="col-label">Prima · il file del fornitore</div>
+          <div class="col-label">Prima</div>
           <div class="mail st" data-from="1">
             <div class="hd">listino_2027_v3_DEF.pdf · 48 pagine</div>
-            Tabelle con colonne diverse dall'anno scorso, codici con prefissi cambiati, qualche articolo nuovo e qualcuno sparito.
+            Colonne diverse dall'anno scorso, codici cambiati, articoli nuovi e altri spariti.
           </div>
         </div>
         <div class="demo-col">
-          <div class="col-label">Dopo · confronto con il listino attuale</div>
+          <div class="col-label">Dopo</div>
           <div class="st" data-from="2">
-            <div class="chips"><span class="chip"><b>Articoli letti:</b> 1.240</span><span class="chip"><b>Variati:</b> 312</span><span class="chip"><b>Nuovi:</b> 18</span></div>
-          </div>
-          <div class="st" data-from="2" style="margin-top:10px">
             <table class="t">
-              <thead><tr><th>Codice</th><th class="num">Prima</th><th class="num">Ora</th><th class="num">Diff.</th></tr></thead>
+              <thead><tr><th>Articolo</th><th class="num">Prima</th><th class="num">Ora</th><th class="num">Diff.</th></tr></thead>
               <tbody>
-                <tr class="up"><td class="code">RB-GAS-12</td><td class="num">4,20</td><td class="num">4,45</td><td class="num d">+6%</td></tr>
-                <tr class="dn"><td class="code">RB-GAS-34</td><td class="num">7,80</td><td class="num">7,60</td><td class="num d">−3%</td></tr>
-                <tr class="new"><td class="code">RB-GAS-1P</td><td class="num">—</td><td class="num">11,90</td><td class="num">nuovo</td></tr>
+                <tr class="up"><td>Rubinetto a sfera gas 1/2</td><td class="num">4,20</td><td class="num">4,45</td><td class="num d">+6%</td></tr>
+                <tr class="dn"><td>Rubinetto a sfera gas 3/4</td><td class="num">7,80</td><td class="num">7,60</td><td class="num d">−3%</td></tr>
+                <tr class="flag"><td>Codice cambiato, stesso articolo? <span class="pill warn">Da verificare</span></td><td class="num" colspan="3">RB-12 → RB-12N</td></tr>
+                <tr class="flag"><td>Prezzo ogni 100 pz? <span class="pill warn">Da verificare</span></td><td class="num" colspan="3">Raccordo 1/2</td></tr>
               </tbody>
             </table>
           </div>
-          <div class="st" data-from="3" style="margin-top:12px"><div class="confirm">Dopo il suo controllo, il listino viene importato nel gestionale.</div></div>
+          <div class="st" data-from="3"><div class="confirm">Controlli le differenze e approvi. Ti prepariamo il file da caricare nel gestionale.</div></div>
         </div>
       </div>
-      <p class="demo-note" aria-live="polite">
+      <p class="demo-note">
         <span class="only" data-only="1">Il fornitore manda un nuovo listino, in un formato diverso dal solito.</span>
-        <span class="only" data-only="2">Il sistema lo legge e mostra solo ciò che è cambiato: prezzi, articoli nuovi, articoli spariti.</span>
-        <span class="only" data-only="3">Lei controlla le differenze e approva: niente più aggiornamenti riga per riga.</span>
+        <span class="only" data-only="2">Il programma lo legge e mostra prezzi cambiati, codici cambiati e articoli nuovi.</span>
+        <span class="only" data-only="3">La decisione resta tua.</span>
       </p>
-      <div class="demo-ctrl"><button type="button" data-act="prev">Indietro</button><button type="button" data-act="play">Pausa</button><button type="button" data-act="next">Avanti</button><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span></div>
+      <div class="demo-ctrl"><button type="button" data-act="prev" aria-label="Passo precedente">Indietro</button><button type="button" data-act="play" aria-label="Avvia o metti in pausa">Pausa</button><button type="button" data-act="next" aria-label="Passo successivo">Avanti</button><span class="dots" data-count></span></div>
     </div>
-    <p class="small" style="margin-top:14px">Ogni azienda è diversa: nel pilota adattiamo la soluzione ai vostri codici e al vostro gestionale.</p>
+    <p class="small" style="margin-top:12px">Dati di fantasia. Nel pilota adattiamo tutto ai tuoi codici e al tuo gestionale.</p>
   </div>
 </section>
-<section class="cta-band"><div class="wrap"><h2>Candidi la sua azienda come pilota</h2><p>Partiamo da un solo processo, con i suoi documenti reali, senza costi.</p><a class="btn" href="../../azienda-pilota/">Vai al modulo</a></div></section>
+<section class="cta-band"><div class="wrap"><h2>Provalo sui tuoi listini</h2><a class="btn" href="../../azienda-pilota/">Diventa azienda pilota</a></div></section>
 </main>
 <footer class="site-footer">
   <div class="wrap">
     <div class="cols">
       <div>
         <h2>Automatica PMI</h2>
-        <p>Automazione del lavoro ripetitivo per le PMI italiane, senza cambiare il gestionale. Lavoriamo da Madrid, in videochiamata.</p>
-        <p><span class="placeholder">[RAGIONE SOCIALE o NOMI DEI TITOLARI]</span><br>P. IVA <span class="placeholder">[PARTITA IVA]</span></p>
+        <p><span class="placeholder">[RAGIONE SOCIALE o NOMI]</span><br>P. IVA <span class="placeholder">[PARTITA IVA]</span></p>
       </div>
       <div>
         <h2>Contatti</h2>
-        <ul>
-          <li>Email: <span class="placeholder">[EMAIL]</span></li>
-          <li>Telefono: <span class="placeholder">[TELEFONO ITALIANO]</span></li>
-          <li><a href="../../azienda-pilota/">Modulo di candidatura</a></li>
-        </ul>
+        <p><span class="placeholder">[EMAIL]</span><br><span class="placeholder">[TELEFONO ITALIANO]</span></p>
       </div>
       <div>
         <h2>Pagine</h2>
-        <ul>
-          <li><a href="../../chi-siamo/">Chi siamo</a></li>
-          <li><a href="../../casi-uso/ordini/">Ordini dal gestionale</a></li>
-          <li><a href="../../privacy/">Privacy</a></li>
-          <li><a href="../../cookie/">Cookie</a></li>
-        </ul>
+        <p><a href="../../chi-siamo/">Chi siamo</a> &middot; <a href="../../privacy/">Privacy</a> &middot; <a href="../../cookie/">Cookie</a></p>
       </div>
     </div>
-    <div class="legal">&copy; 2026 Automatica PMI. I nomi di aziende, persone e articoli mostrati nelle demo sono di fantasia.</div>
+    <div class="legal">&copy; 2026 Automatica PMI. Nomi e dati nelle demo sono di fantasia.</div>
   </div>
 </footer>
 <script src="../../assets/site.js" defer></script>
