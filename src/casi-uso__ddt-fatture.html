@@ -1,44 +1,44 @@
-Controllo di DDT e fatture passive – Automatica PMI
-Bolle, ordini e fatture confrontati automaticamente: le differenze di quantità e prezzo vengono segnalate. Esempio illustrativo.
+Controllo di bolle e fatture dei fornitori – Automatica PMI
+Ordini, bolle (DDT) e fatture dei fornitori messi a confronto: ti segnaliamo solo le differenze di quantità e prezzo. Esempio illustrativo.
 <section>
   <div class="wrap">
-    <p class="eyebrow">Caso d'uso</p>
-    <h1>Controllo di DDT e fatture passive</h1>
-    <p class="lead narrow">Oggi si confrontano a mano bolle, ordini e fatture. Noi li mettiamo a confronto e le segnaliamo solo ciò che non torna.</p>
+    <h1>Bolle e fatture dei fornitori</h1>
+    <p class="lead narrow">Oggi confronti a mano ordini, bolle (DDT) e fatture. Noi li mettiamo a confronto e ti segnaliamo solo ciò che non torna.</p>
 
-    <div class="demo" data-steps="3" style="margin-top:28px" aria-label="Esempio illustrativo: controllo documenti">
-      <div class="demo-head"><strong>Ordine, bolla e fattura a confronto</strong><span class="badge-ill">Esempio illustrativo · dati di fantasia</span></div>
+    <div class="demo" data-steps="3" style="margin-top:24px" aria-label="Esempio illustrativo: controllo documenti">
+      <div class="demo-head"><strong>Tre documenti, in 3 passi</strong><span class="badge-ill">Esempio illustrativo</span></div>
       <div class="demo-body">
         <div class="demo-col">
-          <div class="col-label">Prima · tre documenti da confrontare a mano</div>
+          <div class="col-label">Prima</div>
           <div class="st" data-from="1">
             <table class="t">
-              <thead><tr><th>Documento</th><th>Articolo</th><th class="num">Q.tà</th><th class="num">Prezzo</th></tr></thead>
+              <thead><tr><th>Documento</th><th>Cuscinetto 6204 2RS</th><th class="num">Q.tà</th><th class="num">Prezzo</th></tr></thead>
               <tbody>
-                <tr><td>Ordine</td><td>Cuscinetto 6204</td><td class="num">100</td><td class="num">2,10</td></tr>
-                <tr><td>DDT</td><td>Cuscinetto 6204</td><td class="num">90</td><td class="num">—</td></tr>
-                <tr><td>Fattura</td><td>Cuscinetto 6204</td><td class="num">100</td><td class="num">2,35</td></tr>
+                <tr><td>Ordine</td><td>12/03</td><td class="num">100</td><td class="num">2,10</td></tr>
+                <tr><td>Bolla (DDT)</td><td>n. 4821</td><td class="num">90</td><td class="num">—</td></tr>
+                <tr><td>Fattura</td><td>riepiloga più bolle</td><td class="num">100</td><td class="num">2,35</td></tr>
               </tbody>
             </table>
           </div>
         </div>
         <div class="demo-col">
-          <div class="col-label">Dopo · differenze segnalate</div>
+          <div class="col-label">Dopo</div>
           <div class="st" data-from="2">
-            <p><span class="pill warn">Quantità</span> Fatturati 100 pezzi, ricevuti 90 (DDT).</p>
-            <p><span class="pill warn">Prezzo</span> In fattura 2,35 invece di 2,10 dell'ordine.</p>
+            <p><span class="pill warn">Quantità</span> Fatturati 100 pezzi, ricevuti 90.</p>
+            <p><span class="pill warn">Prezzo</span> In fattura 2,35 invece di 2,10.</p>
+            <p><span class="pill warn">Saldo</span> 10 pezzi ancora da consegnare: l'ordine resta aperto.</p>
           </div>
-          <div class="st" data-from="3" style="margin-top:12px"><div class="confirm">Può contestare con il fornitore avendo già i dati sotto mano.</div></div>
+          <div class="st" data-from="3"><div class="confirm">Decidi tu cosa contestare, con i dati già pronti.</div></div>
         </div>
       </div>
-      <p class="demo-note" aria-live="polite">
+      <p class="demo-note">
         <span class="only" data-only="1">Tre documenti, righe da confrontare una per una.</span>
-        <span class="only" data-only="2">Il sistema le mostra solo le righe in cui quantità o prezzi non coincidono.</span>
-        <span class="only" data-only="3">La decisione su cosa contestare resta sua.</span>
+        <span class="only" data-only="2">Il programma segnala solo dove quantità o prezzi non coincidono.</span>
+        <span class="only" data-only="3">La decisione resta tua.</span>
       </p>
-      <div class="demo-ctrl"><button type="button" data-act="prev">Indietro</button><button type="button" data-act="play">Pausa</button><button type="button" data-act="next">Avanti</button><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span></div>
+      <div class="demo-ctrl"><button type="button" data-act="prev" aria-label="Passo precedente">Indietro</button><button type="button" data-act="play" aria-label="Avvia o metti in pausa">Pausa</button><button type="button" data-act="next" aria-label="Passo successivo">Avanti</button><span class="dots" data-count></span></div>
     </div>
-    <p class="small" style="margin-top:14px">Ogni azienda è diversa: nel pilota adattiamo la soluzione ai vostri codici e al vostro gestionale.</p>
+    <p class="small" style="margin-top:12px">Dati di fantasia. Nel pilota adattiamo tutto ai tuoi documenti e al tuo gestionale.</p>
   </div>
 </section>
-<section class="cta-band"><div class="wrap"><h2>Candidi la sua azienda come pilota</h2><p>Partiamo da un solo processo, con i suoi documenti reali, senza costi.</p><a class="btn" href="/azienda-pilota/">Vai al modulo</a></div></section>
+<section class="cta-band"><div class="wrap"><h2>Provalo sui tuoi documenti</h2><a class="btn" href="/azienda-pilota/">Diventa azienda pilota</a></div></section>

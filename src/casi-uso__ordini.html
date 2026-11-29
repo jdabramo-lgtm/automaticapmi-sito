@@ -1,64 +1,55 @@
-Ordini da email, PDF o WhatsApp al gestionale – Automatica PMI
-Come un ordine scritto a modo suo da un cliente diventa una bozza d'ordine pronta da controllare nel gestionale. Esempio illustrativo.
+Ordini e richieste da email, PDF o WhatsApp – Automatica PMI
+Come un ordine scritto da un cliente a modo suo diventa una bozza pronta da controllare. Esempio illustrativo.
 <section>
   <div class="wrap">
-    <p class="eyebrow">Caso d'uso</p>
-    <h1>Ordini da email, PDF o WhatsApp al gestionale</h1>
-    <p class="lead narrow">Un installatore manda un ordine scritto a modo suo. Oggi qualcuno lo legge, cerca i codici e lo ricopia. Noi prepariamo la bozza: lei controlla e conferma.</p>
+    <h1>Dall'ordine scritto di fretta alla bozza pronta</h1>
+    <p class="lead narrow">Oggi qualcuno legge l'ordine, cerca i codici e ricopia tutto. Noi prepariamo la bozza: tu controlli e confermi.</p>
 
-    <div class="demo" data-steps="4" style="margin-top:28px" aria-label="Esempio illustrativo: ordine da email al gestionale">
+    <div class="demo" data-steps="4" style="margin-top:24px" aria-label="Esempio illustrativo: ordine da email a bozza pronta">
       <div class="demo-head">
-        <strong>Ordine da email al gestionale</strong>
-        <span class="badge-ill">Esempio illustrativo · dati di fantasia</span>
+        <strong>Un ordine via email, in 4 passi</strong>
+        <span class="badge-ill">Esempio illustrativo</span>
       </div>
       <div class="demo-body">
         <div class="demo-col">
-          <div class="col-label">Prima · ciò che arriva</div>
+          <div class="col-label">Prima</div>
           <div class="mail st" data-from="1">
-            <div class="hd">Da: acquisti@elettrica-esempio.it<br>Oggetto: ordine urgente</div>
-            Buongiorno, ci servono 20 interruttori magnetotermici 2P 16A curva C, 3 scatole da 100 morsetti 2,5 e 1 quadro da incasso 24 moduli. Come sempre, grazie.
+            <div class="hd">Da: acquisti@elettrica-esempio.it<br>Oggetto: ordine</div>
+            Ci servono 20 magnetotermici 1P+N 16A curva C, 3 confezioni di morsetti 2,5 e 1 centralino da incasso 24 moduli. E il solito di settimana scorsa.
           </div>
         </div>
         <div class="demo-col">
-          <div class="col-label">Dopo · ciò che prepara il sistema</div>
+          <div class="col-label">Dopo</div>
           <div class="st" data-from="2">
-            <div class="chips"><span class="chip"><b>Cliente:</b> Elettrica Esempio Snc</span><span class="chip"><b>Listino cliente:</b> applicato</span></div>
+            <div class="chips"><span class="chip"><b>Cliente:</b> Elettrica Esempio Snc</span><span class="chip"><b>"Il solito":</b> ordine di settimana scorsa</span></div>
           </div>
-          <div class="st" data-from="3" style="margin-top:12px">
+          <div class="st" data-from="3">
             <table class="t">
               <thead><tr><th>Codice</th><th>Articolo</th><th class="num">Q.tà</th></tr></thead>
               <tbody>
-                <tr><td class="code">MT-2P-16C</td><td>Magnetotermico 2P 16A curva C</td><td class="num">20</td></tr>
-                <tr><td class="code">MO-25-100</td><td>Morsetto 2,5 mm², conf. 100 pz</td><td class="num">3</td></tr>
-                <tr class="flag"><td class="code">QI-24</td><td>Quadro da incasso 24 moduli <span class="pill warn">Da verificare: con o senza porta?</span></td><td class="num">1</td></tr>
+                <tr><td class="code">3180216</td><td>Magnetotermico 1P+N 16A C</td><td class="num">20 pz</td></tr>
+                <tr><td class="code">3302205</td><td>Morsetti 2,5 mm²</td><td class="num">3 cf</td></tr>
+                <tr class="flag"><td class="code">3490124</td><td>Centralino 24 moduli <span class="pill warn">Con o senza porta?</span></td><td class="num">1 pz</td></tr>
               </tbody>
             </table>
           </div>
-          <div class="st" data-from="4" style="margin-top:12px">
-            <div class="confirm">Bozza d'ordine pronta. Controllata e confermata dall'impiegato.</div>
-          </div>
+          <div class="st" data-from="4"><div class="confirm">Bozza pronta. Controlli e confermi.</div></div>
         </div>
       </div>
-      <p class="demo-note" aria-live="polite">
+      <p class="demo-note">
         <span class="only" data-only="1">L'email arriva senza codici articolo, come quasi sempre.</span>
-        <span class="only" data-only="2">Il sistema riconosce il cliente e il suo listino.</span>
-        <span class="only" data-only="3">Associa ogni richiesta a un codice. Quando ha un dubbio lo segnala.</span>
-        <span class="only" data-only="4">L'impiegato controlla e conferma: non ricopia più.</span>
+        <span class="only" data-only="2">Il programma riconosce il cliente e cosa ha ordinato "il solito".</span>
+        <span class="only" data-only="3">Associa ogni richiesta a un codice e segnala i dubbi. Prezzi e sconti li applica il tuo gestionale.</span>
+        <span class="only" data-only="4">Molta meno ricopiatura.</span>
       </p>
       <div class="demo-ctrl">
-        <button type="button" data-act="prev">Indietro</button>
-        <button type="button" data-act="play">Pausa</button>
-        <button type="button" data-act="next">Avanti</button>
-        <span class="dots" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+        <button type="button" data-act="prev" aria-label="Passo precedente">Indietro</button>
+        <button type="button" data-act="play" aria-label="Avvia o metti in pausa">Pausa</button>
+        <button type="button" data-act="next" aria-label="Passo successivo">Avanti</button>
+        <span class="dots" data-count></span>
       </div>
     </div>
-    <p class="small" style="margin-top:14px">Ogni azienda è diversa: nel pilota adattiamo la soluzione ai vostri codici e al vostro gestionale.</p>
-
-    <div class="grid c2" style="margin-top:36px">
-      <div class="card"><h3>Prima</h3><p>Un ordine arriva per email, PDF o WhatsApp. Un impiegato lo legge, cerca i codici nel gestionale e li ricopia riga per riga.</p></div>
-      <div class="card"><h3>Dopo</h3><p>Il sistema legge il messaggio, trova i codici articolo e prepara la bozza d'ordine. L'impiegato controlla e conferma.</p></div>
-    </div>
-    <div class="video-slot" style="margin-top:28px">Spazio per un video dimostrativo di 60-90 secondi (in arrivo).</div>
+    <p class="small" style="margin-top:12px">Dati di fantasia. Nel pilota adattiamo tutto ai tuoi codici e al tuo gestionale. Lo stesso vale per le richieste di preventivo con elenco materiali.</p>
   </div>
 </section>
-<section class="cta-band"><div class="wrap"><h2>Candidi la sua azienda come pilota</h2><p>Partiamo da un solo processo, con i suoi ordini reali, senza costi.</p><a class="btn" href="/azienda-pilota/">Vai al modulo</a></div></section>
+<section class="cta-band"><div class="wrap"><h2>Provalo sui tuoi ordini</h2><a class="btn" href="/azienda-pilota/">Diventa azienda pilota</a></div></section>
